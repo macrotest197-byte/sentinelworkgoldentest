@@ -137,7 +137,7 @@ class SentinelAccessibilityService : AccessibilityService() {
         lastScreenKey = screenKey
 
         if (pantallaPersons.isEmpty()) refreshPersons()
-        val resolved = BlacklistPersonMatcher.resolve(text, pantallaPersons, TextNormalizer.MatchScope.PANTALLA)
+        val resolved = resolveScreen(nodes, text)
         dumpDiagnostic(pkg, nodes, resolved)
         logMatch(pkg, "pantalla", resolved)
         if (resolved == null) return
@@ -151,6 +151,20 @@ class SentinelAccessibilityService : AccessibilityService() {
             return
         }
         deliver(pkg, resolved, "Accesibilidad · pantalla · ${AccessibilityScanPolicy.appLabel(pkg)}", key)
+    }
+
+    /**
+     * Resuelve primero por renglón y recién después por pantalla completa. Evita tomar el nombre de
+     * una fila y el apellido de otra, como pasa en las listas de movimientos.
+     */
+    private fun resolveScreen(nodes: List<String>, text: String): ResolvedMatch? {
+        for (n in nodes) {
+            if (n.trim().length < 4) continue
+            val r = BlacklistPersonMatcher.resolve(n, pantallaPersons, TextNormalizer.MatchScope.PANTALLA)
+            if (r != null && ScreenScanPolicy.shouldAlert(r.matchType, r.confidence)) return r
+        }
+        val whole = BlacklistPersonMatcher.resolve(text, pantallaPersons, TextNormalizer.MatchScope.PANTALLA)
+        return whole?.takeIf { ScreenScanPolicy.shouldAlert(it.matchType, it.confidence) }
     }
 
     private fun eventKey(pkg: String, resolved: ResolvedMatch): String {

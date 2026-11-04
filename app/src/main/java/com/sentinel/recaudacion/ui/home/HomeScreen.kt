@@ -138,6 +138,18 @@ fun HomeScreen(
             SectionItem(Icons.Filled.Shield, "Política de monitoreo", "Qué se lee, qué se envía y registro de aceptación") {
                 onOpen(Routes.POLICY)
             }
+            SectionItem(Icons.Filled.Shield, "Protección de desinstalación", "Avisa al grupo si la desactivan") {
+                runCatching {
+                    context.startActivity(
+                        android.content.Intent(android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+                            putExtra(
+                                android.app.admin.DevicePolicyManager.EXTRA_DEVICE_ADMIN,
+                                android.content.ComponentName(context, com.sentinel.recaudacion.admin.SentinelDeviceAdmin::class.java),
+                            )
+                        },
+                    )
+                }
+            }
             SectionItem(Icons.Outlined.History, "Historial", "Incidentes registrados") {
                 onOpen(Routes.HISTORY)
             }
