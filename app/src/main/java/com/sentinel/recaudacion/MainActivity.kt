@@ -18,6 +18,7 @@ import com.sentinel.recaudacion.data.settings.DeviceRegistrationStatus
 import com.sentinel.recaudacion.ui.consent.MonitoringPolicyScreen
 import com.sentinel.recaudacion.ui.navigation.SentinelNavHost
 import com.sentinel.recaudacion.ui.setup.DeviceNameScreen
+import com.sentinel.recaudacion.ui.setup.PasswordScreen
 import com.sentinel.recaudacion.ui.theme.SentinelTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,12 +38,14 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
                 ) {
+                    var unlocked by remember { mutableStateOf(false) }
                     var named by remember {
                         mutableStateOf(identity.status == DeviceRegistrationStatus.REGISTRADO)
                     }
                     var accepted by remember { mutableStateOf(consent.isAccepted()) }
 
                     when {
+                        !unlocked -> PasswordScreen(onUnlock = { unlocked = true })
                         !named -> DeviceNameScreen(
                             onSave = { name ->
                                 identity.setAdministratorName(name)

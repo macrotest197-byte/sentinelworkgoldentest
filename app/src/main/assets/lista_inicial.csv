@@ -8,14 +8,14 @@ ALIAS,agus77.ez,Agus Operador,CRITICA,si,agus-operador,Agus Operador,,,
 ALIAS,asume.film.ruta.mp,Nico Encargado,CRITICA,si,nico-encargado,Nico Encargado,,,
 ALIAS,camilauala44,Cami Operadora,CRITICA,si,cami-operadora,Cami Operadora,,,
 ALIAS,canndd773,Cande Encargada,CRITICA,si,cande-encargada,Cande Encargada,,,
-ALIAS,cauta.cepo.cincel,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+ALIAS,cauta.cepo.cincel,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 ALIAS,cris.paredes.lemon,Cris Mano Derecha,CRITICA,si,cris-mano-derecha,Cris Mano Derecha,,,
 ALIAS,cristian.mlp,Cris Mano Derecha,CRITICA,si,cris-mano-derecha,Cris Mano Derecha,,,
 ALIAS,danilosach04,Dani Operador,CRITICA,si,dani-operador,Dani Operador,,,
 ALIAS,darckuss.lk.mp,Lukitas Operador,CRITICA,si,lukitas-operador,Lukitas Operador,,,
-ALIAS,dique.gen.fideo,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
-ALIAS,jagguer2002,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
-ALIAS,jagguerr2002,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+ALIAS,dique.gen.fideo,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
+ALIAS,jagguer2002,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
+ALIAS,jagguerr2002,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 ALIAS,jazminfantino.lemon,Jazmin Operadora,CRITICA,si,jazmin-operadora,Jazmin Operadora,,,
 ALIAS,jazminfantino.mp,Jazmin Operadora,CRITICA,si,jazmin-operadora,Jazmin Operadora,,,
 ALIAS,laureanouriel.mp,Lau Operador,CRITICA,si,lau-operador,Lau Operador,,,
@@ -35,10 +35,10 @@ ALIAS,uriel.27,Uri Operador,CRITICA,si,uri-operador,Uri Operador,,,
 ALIAS,valgonzalez.mp,Valen Mano Derecha,CRITICA,si,valen-mano-derecha,Valen Mano Derecha,,,
 ALIAS,valgonzalez.ul,Valen Mano Derecha,CRITICA,si,valen-mano-derecha,Valen Mano Derecha,,,
 ALIAS,walter.r78,Walter Operador,CRITICA,si,walter-operador,Walter Operador,,,
-CBU,0000003100001913609180,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+CBU,0000003100001913609180,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 CBU,0000003100006088286374,Myriam Operadora,CRITICA,si,myriam-operadora,Myriam Operadora,,,
 CBU,0000003100009717766559,Lukitas Operador,CRITICA,si,lukitas-operador,Lukitas Operador,,,
-CBU,0000003100011950417406,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+CBU,0000003100011950417406,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 CBU,0000003100017920784552,Pato Encargado,CRITICA,si,pato-1,Pato Encargado,,,
 CBU,0000003100019129298779,Santi Operador,CRITICA,si,santi-operador,Santi Operador,,,
 CBU,0000003100024014263769,Valen Mano Derecha,CRITICA,si,valen-mano-derecha,Valen Mano Derecha,,,
@@ -56,7 +56,7 @@ CBU,0000003100089049376554,Pri Operadora,CRITICA,si,pri-operadora,Pri Operadora,
 CBU,0000003100092479795936,Uri Operador,CRITICA,si,uri-operador,Uri Operador,,,
 CBU,0000003100092768476852,Cande Encargada,CRITICA,si,cande-encargada,Cande Encargada,,,
 CBU,0000003100099547443777,Nico Encargado,CRITICA,si,nico-encargado,Nico Encargado,,,
-CBU,0000168300000013834773,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+CBU,0000168300000013834773,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 CBU,0000168300000017831428,Santi Operador,CRITICA,si,santi-operador,Santi Operador,,,
 CBU,0000168300000021763603,Jazmin Operadora,CRITICA,si,jazmin-operadora,Jazmin Operadora,,,
 CBU,0000168300000026695495,Cris Mano Derecha,CRITICA,si,cris-mano-derecha,Cris Mano Derecha,,,
@@ -65,8 +65,8 @@ CBU,0000184305200035093133,Tamara Operadora,CRITICA,si,tamara-operadora,Tamara O
 CBU,0070083230004070720186,Nahi Operadora,CRITICA,si,nahi-operadora,Nahi Operadora,,,
 CBU,0140026703509758755875,Agus Operador,CRITICA,si,agus-operador,Agus Operador,,,
 CBU,0170094740000041156993,Cacique Mano Derecha,CRITICA,si,cacique-mano-derecha,Cacique Mano Derecha,,,
-CBU,0720067088000007808168,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
-CBU,0720359488000000525440,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+CBU,0720067088000007808168,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
+CBU,0720359488000000525440,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 CBU,3840200500000008406572,Nahi Operadora,CRITICA,si,nahi-operadora,Nahi Operadora,,,
 CBU,3840200500000013234948,Lukitas Operador,CRITICA,si,lukitas-operador,Lukitas Operador,,,
 CBU,3840200500000025560590,Tamara Operadora,CRITICA,si,tamara-operadora,Tamara Operadora,,,
@@ -77,7 +77,7 @@ CBU,4530000800013276344578,Pri Operadora,CRITICA,si,pri-operadora,Pri Operadora,
 CBU,4530000800015956649890,Nahi Operadora,CRITICA,si,nahi-operadora,Nahi Operadora,,,
 NOMBRE,Agustin Nicolas Ezequiel Oviedo,Agus Operador,CRITICA,si,agus-operador,Agus Operador,,,
 NOMBRE,Alan Alejandro Bareiro,Cacique Mano Derecha,CRITICA,si,cacique-mano-derecha,Cacique Mano Derecha,,,
-NOMBRE,Alejandro Emanuel Arana Moreno,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+NOMBRE,Alejandro Emanuel Arana Moreno,Ale Gerente,CRITICA,si,ale-gerente,Ale Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 NOMBRE,Camila Belen Lopez,Cami Operadora,CRITICA,si,cami-operadora,Cami Operadora,,,
 NOMBRE,Candela Agostina Gomez,Cande Encargada,CRITICA,si,cande-encargada,Cande Encargada,,,
 NOMBRE,Cristian Erik Paredes,Cris Mano Derecha,CRITICA,si,cris-mano-derecha,Cris Mano Derecha,,,
@@ -89,7 +89,7 @@ NOMBRE,Lourdes Leticia Nieva,Lourdes Operadora,CRITICA,si,lourdes-operadora,Lour
 NOMBRE,Lucas Ariel Vila,Lukitas Operador,CRITICA,si,lukitas-operador,Lukitas Operador,,,
 NOMBRE,Marcia Romina Toledo,Hermana Roxy Toledo,CRITICA,si,hermana-roxy-toledo,Hermana Roxy Toledo,,,
 NOMBRE,Maria Roxana Toledo,Roxy Operadora,CRITICA,si,roxy-operadora,Roxy Operadora,,,
-NOMBRE,Maria Sol Cañete,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Aquino Valeria|Ortiz Patricia|Gimenez Brian
+NOMBRE,Maria Sol Cañete,Sol Gerente,CRITICA,si,sol-gerente,Sol Gerente,,,Brian Gimenez|Norberto Lissi|Suarez Lucas|Bruno T. Acosta|Aquino Valeria|Ortiz Patricia|Ezequiel Pennissi|Jose Castro
 NOMBRE,Myriam Soledad Zapata,Myriam Operadora,CRITICA,si,myriam-operadora,Myriam Operadora,,,
 NOMBRE,Nahiara Selene Decima,Nahi Operadora,CRITICA,si,nahi-operadora,Nahi Operadora,,,
 NOMBRE,Nicolas Leandro Giggliotti,Nico Encargado,CRITICA,si,nico-encargado,Nico Encargado,,,
@@ -100,3 +100,42 @@ NOMBRE,Tamara Abigail Rojas,Tamara Operadora,CRITICA,si,tamara-operadora,Tamara 
 NOMBRE,Uriel Silva,Uri Operador,CRITICA,si,uri-operador,Uri Operador,,,
 NOMBRE,Valentina Belen Gonzalez,Valen Mano Derecha,CRITICA,si,valen-mano-derecha,Valen Mano Derecha,,,
 NOMBRE,Walter Alejandro Rodriguez Gomez,Walter Operador,CRITICA,si,walter-operador,Walter Operador,,,
+ALIAS,DANIELA.GOMEZ.88,Familiar Cris,CRITICA,si,familiar-cris,Familiar Cris,,,
+CBU,0140125303504150474801,Familiar Cris,CRITICA,si,familiar-cris,Familiar Cris,,,
+NOMBRE,Maricel Daniela Gomez,Familiar Cris,CRITICA,si,familiar-cris,Familiar Cris,,,
+ALIAS,MUNDO.PAN.BOTE,Familiar Agus,CRITICA,si,familiar-agus,Familiar Agus,,,
+CBU,1910056855105600177917,Familiar Agus,CRITICA,si,familiar-agus,Familiar Agus,,,
+NOMBRE,Maria Angela Soto,Familiar Agus,CRITICA,si,familiar-agus,Familiar Agus,,,
+ALIAS,roman.cerutti55,Familiar Val,CRITICA,si,familiar-val,Familiar Val,,,
+CBU,0000177508848003834545,Familiar Val,CRITICA,si,familiar-val,Familiar Val,,,
+NOMBRE,Juan Roman Cerutti,Familiar Val,CRITICA,si,familiar-val,Familiar Val,,,
+ALIAS,paolaserena.ok,Familiar Cami,CRITICA,si,familiar-cami,Familiar Cami,,,
+CBU,0000003100093496353163,Familiar Cami,CRITICA,si,familiar-cami,Familiar Cami,,,
+NOMBRE,Paola Lorena Serena,Familiar Cami,CRITICA,si,familiar-cami,Familiar Cami,,,
+ALIAS,verito-78,Familiar Dani,CRITICA,si,familiar-dani,Familiar Dani,,,
+CBU,0000003100028367399760,Familiar Dani,CRITICA,si,familiar-dani,Familiar Dani,,,
+NOMBRE,Veronica Soledad Arbonies,Familiar Dani,CRITICA,si,familiar-dani,Familiar Dani,,,
+ALIAS,eze.david.469,Familiar Cande,CRITICA,si,familiar-cande,Familiar Cande,,,
+CBU,0070092430004015653164,Familiar Cande,CRITICA,si,familiar-cande,Familiar Cande,,,
+NOMBRE,David Ezequiel Gomez,Familiar Cande,CRITICA,si,familiar-cande,Familiar Cande,,,
+ALIAS,Nacho.mauti.cabj,Familiar Nico,CRITICA,si,familiar-nico,Familiar Nico,,,
+CBU,2850516940095377149528,Familiar Nico,CRITICA,si,familiar-nico,Familiar Nico,,,
+NOMBRE,Jose Ignacio Mauti,Familiar Nico,CRITICA,si,familiar-nico,Familiar Nico,,,
+ALIAS,franqueza.vila.mar,Familiar Lukitas,CRITICA,si,familiar-lukitas,Familiar Lukitas,,,
+CBU,0720505788000001473618,Familiar Lukitas,CRITICA,si,familiar-lukitas,Familiar Lukitas,,,
+NOMBRE,Vila Hector Ariel,Familiar Lukitas,CRITICA,si,familiar-lukitas,Familiar Lukitas,,,
+ALIAS,silvana.walter07,Familiar Walter,CRITICA,si,familiar-walter,Familiar Walter,,,
+CBU,0000003100065862410156,Familiar Walter,CRITICA,si,familiar-walter,Familiar Walter,,,
+NOMBRE,Silvana Noemi Gomez,Familiar Walter,CRITICA,si,familiar-walter,Familiar Walter,,,
+ALIAS,rubenleandronieva,Familiar Lourdes,CRITICA,si,familiar-lourdes,Familiar Lourdes,,,
+CBU,0000003100072920373733,Familiar Lourdes,CRITICA,si,familiar-lourdes,Familiar Lourdes,,,
+NOMBRE,Ruben Leandro Nieva,Familiar Lourdes,CRITICA,si,familiar-lourdes,Familiar Lourdes,,,
+ALIAS,cintia.463.ejerce.mp,Familiar Laureano,CRITICA,si,familiar-laureano,Familiar Laureano,,,
+CBU,0000003100057625864203,Familiar Laureano,CRITICA,si,familiar-laureano,Familiar Laureano,,,
+NOMBRE,Cintia Soledad Ferreyra,Familiar Laureano,CRITICA,si,familiar-laureano,Familiar Laureano,,,
+ALIAS,k1ttyxiomi,Familiar Nahi,CRITICA,si,familiar-nahi,Familiar Nahi,,,
+CBU,0000003100000048649984,Familiar Nahi,CRITICA,si,familiar-nahi,Familiar Nahi,,,
+NOMBRE,Xiomara Agostina Decima,Familiar Nahi,CRITICA,si,familiar-nahi,Familiar Nahi,,,
+ALIAS,ESPUMA.CESTA.LUPA,Familiar Cacique,CRITICA,si,familiar-cacique,Familiar Cacique,,,
+CBU,1910094055109401513899,Familiar Cacique,CRITICA,si,familiar-cacique,Familiar Cacique,,,
+NOMBRE,Ana Roxana Acosta,Familiar Cacique,CRITICA,si,familiar-cacique,Familiar Cacique,,,
