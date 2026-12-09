@@ -33,3 +33,4 @@ ValidacionPrototipoTest.kt
 # INFORME_IMPORTACION, etc.) SÍ se versionan, saneados de PII de terceros.
 keystore.properties
 keystore/
+dist/*.apk
