@@ -12,18 +12,37 @@ package com.sentinel.recaudacion.detection
  */
 object TransferRowFilter {
 
-    private val ENTRANTE = Regex("\\+\\s*\\$|recibida|recibiste|te transfirio|ingreso recibido")
-    private val ETIQUETA = Regex("recibida|recibiste|te transfirio|ingreso")
+    /** Vocabulario de ingreso y de egreso: cada billetera lo escribe a su manera. */
+    private val RECIBIDA = Regex("recibida|recibido|recibiste|recibis|te transfirio|ingreso|acreditad|acreditacion|entrante|deposito")
+    private val ENVIADA = Regex("enviada|enviado|enviaste|envias|realizada|transferiste|saliente|debito")
+
+    /** Sirve para reconocer una etiqueta al armar el renglón, venga de ingreso o de egreso. */
+    private val ETIQUETA = Regex(RECIBIDA.pattern + "|" + ENVIADA.pattern)
+
+    /** Importe con signo. En el detalle de Ualá va arriba del nombre y a veces partido en dos nodos. */
+    private fun tieneImporteConSigno(texto: String): Boolean = texto.contains('+') && texto.contains('$')
 
     /**
      * ¿El renglón corresponde a un ingreso? [anterior] es el nodo previo, porque algunas billeteras
      * ponen la leyenda arriba del nombre y no debajo.
      */
     fun esEntrante(renglon: String, anterior: String? = null): Boolean {
-        if (ENTRANTE.containsMatchIn(TextNormalizer.normalizeText(renglon))) return true
+        val propio = TextNormalizer.normalizeText(renglon)
+        if (RECIBIDA.containsMatchIn(propio)) return true
+        // La etiqueta de la propia fila manda sobre los signos de las filas vecinas: si dice
+        // "enviada" es una salida, aunque arriba haya un ingreso con "+".
+        if (ENVIADA.containsMatchIn(propio)) return false
+        if (tieneImporteConSigno(propio)) return true
         val previo = anterior?.let { TextNormalizer.normalizeText(it) }.orEmpty()
+        if (previo.isEmpty()) return false
+        // El importe con "+" puede venir ARRIBA del nombre, como en el detalle de Ualá.
+        if (tieneImporteConSigno(previo)) return true
         return previo.startsWith("transferencia recibida") || previo.contains("recibiste")
     }
+
+    /** ¿La pantalla es el detalle de un único movimiento recibido? Ualá lo titula con "Recibiste". */
+    fun esPantallaDeIngreso(nodes: List<String>): Boolean =
+        nodes.any { TextNormalizer.normalizeText(it) == "recibiste" }
 
     /**
      * Arma el renglón desde [idx] sumando los nodos que parecen importe, fecha o etiqueta. Corta en
@@ -44,11 +63,15 @@ object TransferRowFilter {
 
     /** Nodos que no pertenecen a un ingreso: es lo único que se evalúa, también en el respaldo. */
     fun vigentes(nodes: List<String>): List<String> {
+        // Detalle de un único movimiento recibido: no hay nada que evaluar en la pantalla.
+        if (esPantallaDeIngreso(nodes)) return emptyList()
         val out = ArrayList<String>(nodes.size)
         for (idx in nodes.indices) {
             val n = nodes[idx]
             if (n.trim().length < 4) continue
-            if (esEntrante(renglonDesde(nodes, idx), nodes.getOrNull(idx - 1))) continue
+            // El importe puede estar partido en dos nodos: se miran los dos anteriores juntos.
+            val previos = listOfNotNull(nodes.getOrNull(idx - 1), nodes.getOrNull(idx - 2)).joinToString(" ")
+            if (esEntrante(renglonDesde(nodes, idx), previos)) continue
             out += n
         }
         return out

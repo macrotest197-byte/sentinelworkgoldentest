@@ -34,3 +34,5 @@ ValidacionPrototipoTest.kt
 keystore.properties
 keystore/
 dist/*.apk
+
+.kotlin/
