@@ -21,6 +21,9 @@ import java.text.Normalizer
  * Los vecinos pasan a ser una PREFERENCIA, no un requisito: en una pantalla completa el
  * nombre aparece rodeado de palabras que no están en [SENTENCE_WORDS] y exigirlas
  * descartaba coincidencias legítimas.
+ *
+ * En pantalla se exigen DOS tokens coincidentes: un token suelto ("Soledad") es demasiado común
+ * y alertaba por filas ajenas de otras personas.
  */
 object TextNormalizer {
 
@@ -37,6 +40,9 @@ object TextNormalizer {
     private const val ALLOW_ABBREVIATED_FIRST_NAME = true
     private const val ALLOW_TRUNCATED_LAST_NAME = true
     private const val ALLOW_WIDE_SPAN = true
+
+    /** Para alertar desde una pantalla hacen falta dos tokens consecutivos; uno solo, no. */
+    private const val ALLOW_PARTIAL_PAIR = true
 
     data class Match(val confidence: Double, val matchedText: String)
 
@@ -158,17 +164,36 @@ object TextNormalizer {
         }
         best?.let { return it }
 
-        // Red ancha: un solo token suelto. Solo al leer una pantalla completa; en un campo
-        // haría disparar por coincidencia parcial de nombre de pila con otra persona.
-        if (scope == MatchScope.PANTALLA) {
-            return loneToken(first, seen) ?: loneToken(last, seen)
+        // Red ancha SOLO al leer una pantalla: exige DOS tokens consecutivos del nombre guardado.
+        // Un token suelto ya no alcanza: "Soledad" está en varias personas y en filas ajenas, y
+        // disparaba una alerta por "Jessica Soledad Gonzalez" contra "Veronica Soledad Arbonies".
+        if (scope == MatchScope.PANTALLA && ALLOW_PARTIAL_PAIR) {
+            return partialPair(wanted, seen)
         }
         return null
     }
 
     /**
-     * Un token suelto (nombre de pila o apellido). Se prefiere la aparición con contexto de
-     * oración; si no hay ninguna, igual se acepta con un punto menos de confianza.
+     * Dos tokens CONSECUTIVOS del nombre guardado, en el mismo orden, dentro del texto leído.
+     * Es el mínimo para alertar desde una pantalla: cubre "Soledad Arbonies" cuando la billetera
+     * omite el primer nombre, sin abrir la puerta a un único token compartido como "Soledad".
+     */
+    private fun partialPair(wanted: List<String>, seen: List<String>): Match? {
+        if (wanted.size < 2) return null
+        for (k in 0 until wanted.size - 1) {
+            for (i in 0 until seen.size - 1) {
+                if (seen[i] == wanted[k] && seen[i + 1] == wanted[k + 1]) {
+                    return Match(0.96, "${wanted[k]} ${wanted[k + 1]}")
+                }
+            }
+        }
+        return null
+    }
+
+    /**
+     * Un token suelto. Hoy solo se llega acá cuando la lista guarda UN solo token: con dos o más
+     * tokens el match en pantalla exige al menos dos coincidencias ([partialPair]). Se prefiere la
+     * aparición con contexto de oración; si no hay ninguna, igual se acepta con un punto menos.
      */
     private fun loneToken(token: String, seen: List<String>): Match? {
         var fallback: Match? = null

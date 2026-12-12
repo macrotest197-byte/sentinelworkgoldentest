@@ -1,6 +1,7 @@
 package com.sentinel.recaudacion
 
 import android.app.Application
+import com.sentinel.recaudacion.csv.AliasFix
 import com.sentinel.recaudacion.csv.BlacklistSeed
 import com.sentinel.recaudacion.data.db.AppDatabase
 import com.sentinel.recaudacion.data.repo.BlacklistRepository
@@ -56,7 +57,13 @@ class SentinelApp : Application() {
         // Siembra inicial desde el APK: una sola vez por instalación, con marca para no repetirse.
         // Corre en su propio hilo; no borra nada, solo inserta.
         Thread {
-            runCatching { runBlocking { BlacklistSeed.seedIfNeeded(this@SentinelApp, blacklistRepository) } }
+            runCatching {
+                runBlocking {
+                    BlacklistSeed.seedIfNeeded(this@SentinelApp, blacklistRepository)
+                    // Corrige el alias cargado con error de tipeo, también en equipos ya sembrados.
+                    AliasFix.applyIfNeeded(this@SentinelApp, database.blacklistDao())
+                }
+            }
         }.start()
         // CSV de administración: validar antes de agregar/actualizar reglas existentes.
         // Nunca se borra la lista completa; el archivo solo se elimina tras importarse.

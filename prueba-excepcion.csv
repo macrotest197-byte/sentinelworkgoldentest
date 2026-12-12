@@ -1,0 +1,3 @@
+﻿tipo,valor,descripcion,severidad,activo,persona_id,nombre_principal,variantes,escaneo,excepto_en_dispositivos
+CBU,0000003100010000000777,Gerente de prueba,Critica,si,gerente-prueba,Sol Gerente Prueba,,ambos,Celular Pato
+CBU,0000003100010000000888,Persona normal de prueba,Critica,si,normal-prueba,NORMAL PRUEBA PERSONA,,ambos,

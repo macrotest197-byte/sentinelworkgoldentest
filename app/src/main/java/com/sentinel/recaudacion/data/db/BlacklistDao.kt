@@ -52,6 +52,13 @@ interface BlacklistDao {
     @Query("SELECT * FROM blacklist WHERE type = :type AND normalizedValue = :normalizedValue LIMIT 1")
     suspend fun getByTypeAndNormalizedValue(type: String, normalizedValue: String): BlacklistEntity?
 
+    /** Renombra un alias cargado con error de tipeo, en el lugar y sin dejar la fila vieja. */
+    @Query(
+        "UPDATE blacklist SET value = :nuevo, normalizedValue = :nuevoNormalizado, updatedAt = :now " +
+            "WHERE type = 'ALIAS' AND normalizedValue = :viejoNormalizado"
+    )
+    suspend fun renombrarAlias(viejoNormalizado: String, nuevo: String, nuevoNormalizado: String, now: Long): Int
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(entity: BlacklistEntity): Long
 

@@ -41,12 +41,17 @@ class TextNormalizerScreenTest {
     }
 
     @Test
-    fun tokenUnicoSoloEnPantalla() {
-        assertTrue(TextNormalizer.matches(RuleType.NOMBRE, legal, "Santiago", MatchScope.PANTALLA))
-        assertTrue(TextNormalizer.matches(RuleType.NOMBRE, legal, "Gutierrez", MatchScope.PANTALLA))
-        // En un campo, un solo token haría disparar por otra persona.
+    fun unTokenSueltoYaNoAlcanzaEnPantalla() {
+        // Un token solo es demasiado común: "Soledad" está en varias personas y en filas ajenas.
+        assertFalse(TextNormalizer.matches(RuleType.NOMBRE, legal, "Santiago", MatchScope.PANTALLA))
+        assertFalse(TextNormalizer.matches(RuleType.NOMBRE, legal, "Gutierrez", MatchScope.PANTALLA))
+        // Nombre de pila propio con apellido ajeno: una sola coincidencia de tres.
+        assertFalse(TextNormalizer.matches(RuleType.NOMBRE, legal, "Santiago Gonzalez", MatchScope.PANTALLA))
         assertFalse(TextNormalizer.matches(RuleType.NOMBRE, legal, "Santiago Gonzalez", MatchScope.CAMPO))
-        assertTrue(TextNormalizer.matches(RuleType.NOMBRE, legal, "Santiago Gonzalez", MatchScope.PANTALLA))
+        // Dos tokens consecutivos del nombre guardado sí alcanzan, en cualquiera de los dos tramos.
+        assertTrue(TextNormalizer.matches(RuleType.NOMBRE, legal, "Santiago Nicolas", MatchScope.PANTALLA))
+        assertTrue(TextNormalizer.matches(RuleType.NOMBRE, legal, "Nicolas Gutierrez", MatchScope.PANTALLA))
+        assertTrue(TextNormalizer.matches(RuleType.NOMBRE, legal, "Santiago Gutierrez", MatchScope.PANTALLA))
     }
 
     @Test
@@ -78,7 +83,20 @@ class TextNormalizerScreenTest {
     }
 
     @Test
-    fun apellidoTruncadoDemasiadoCortoQuedaEnLaRedAncha() {
-        assertEquals(0.95, TextNormalizer.match(RuleType.NOMBRE, legal, "Santiago Nicolas Gu", MatchScope.PANTALLA)!!.confidence, 0.001)
+    fun apellidoTruncadoDemasiadoCortoIgualMatcheaPorElPar() {
+        // "Gu" no llega al mínimo de tres letras del apellido truncado, pero el par del nombre sí.
+        assertEquals(0.96, TextNormalizer.match(RuleType.NOMBRE, legal, "Santiago Nicolas Gu", MatchScope.PANTALLA)!!.confidence, 0.001)
+    }
+
+    @Test
+    fun filaAjenaConUnTokenCompartidoNoAlerta() {
+        // Caso real: "Jessica Soledad Gonzalez" disparaba contra "Veronica Soledad Arbonies".
+        val lista = listOf("Veronica Soledad Arbonies", "Myriam Soledad Zapata")
+        val fila = "Jessica Soledad Gonzalez"
+        assertTrue(lista.none { TextNormalizer.matches(RuleType.NOMBRE, it, fila, MatchScope.PANTALLA) })
+        // La misma persona mostrada sin el primer nombre sí alerta.
+        assertTrue(
+            TextNormalizer.matches(RuleType.NOMBRE, "Veronica Soledad Arbonies", "Soledad Arbonies", MatchScope.PANTALLA),
+        )
     }
 }

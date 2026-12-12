@@ -15,6 +15,7 @@ import com.sentinel.recaudacion.detection.ResolvedMatch
 import com.sentinel.recaudacion.detection.ScanRoute
 import com.sentinel.recaudacion.detection.ScreenScanPolicy
 import com.sentinel.recaudacion.detection.TextNormalizer
+import com.sentinel.recaudacion.detection.TransferRowFilter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -137,7 +138,7 @@ class SentinelAccessibilityService : AccessibilityService() {
         lastScreenKey = screenKey
 
         if (pantallaPersons.isEmpty()) refreshPersons()
-        val resolved = resolveScreen(nodes, text)
+        val resolved = resolveScreen(nodes)
         dumpDiagnostic(pkg, nodes, resolved)
         logMatch(pkg, "pantalla", resolved)
         if (resolved == null) return
@@ -157,13 +158,18 @@ class SentinelAccessibilityService : AccessibilityService() {
      * Resuelve primero por renglón y recién después por pantalla completa. Evita tomar el nombre de
      * una fila y el apellido de otra, como pasa en las listas de movimientos.
      */
-    private fun resolveScreen(nodes: List<String>, text: String): ResolvedMatch? {
-        for (n in nodes) {
-            if (n.trim().length < 4) continue
+    private fun resolveScreen(nodes: List<String>): ResolvedMatch? {
+        // Los ingresos se descartan antes de evaluar: el destinatario que interesa es el de la salida.
+        val vigentes = TransferRowFilter.vigentes(nodes)
+        for (n in vigentes) {
             val r = BlacklistPersonMatcher.resolve(n, pantallaPersons, TextNormalizer.MatchScope.PANTALLA)
             if (r != null && ScreenScanPolicy.shouldAlert(r.matchType, r.confidence)) return r
         }
-        val whole = BlacklistPersonMatcher.resolve(text, pantallaPersons, TextNormalizer.MatchScope.PANTALLA)
+        // El respaldo por pantalla completa usa solo los renglones vigentes: si no, el texto de un
+        // ingreso ya descartado volvería a matchear acá y el filtro quedaría anulado.
+        val whole = BlacklistPersonMatcher.resolve(
+            vigentes.joinToString(" "), pantallaPersons, TextNormalizer.MatchScope.PANTALLA,
+        )
         return whole?.takeIf { ScreenScanPolicy.shouldAlert(it.matchType, it.confidence) }
     }
 
