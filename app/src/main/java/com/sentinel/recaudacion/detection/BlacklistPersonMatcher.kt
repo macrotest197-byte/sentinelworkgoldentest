@@ -35,12 +35,17 @@ object BlacklistPersonMatcher {
         text: String,
         persons: List<BlacklistPerson>,
         scope: TextNormalizer.MatchScope = TextNormalizer.MatchScope.CAMPO,
-    ): List<PersonMatch> =
-        persons.mapNotNull { person ->
+    ): List<PersonMatch> {
+        // Un renglón con solo un nombre no trae dígitos: los identificadores numéricos no pueden
+        // coincidir y saltearlos ahorra miles de normalizaciones por pantalla.
+        val hasDigits = text.any { it.isDigit() }
+        return persons.mapNotNull { person ->
             val candidates = buildList {
                 person.primaryName.takeIf(String::isNotBlank)?.let { add(RuleType.NOMBRE to it) }
                 person.knownNameVariants.filter(String::isNotBlank).forEach { add(RuleType.NOMBRE to it) }
-                person.identifiers.filter { it.value.isNotBlank() }.forEach { add(it.type to it.value) }
+                person.identifiers
+                    .filter { it.value.isNotBlank() && (hasDigits || it.type == RuleType.ALIAS) }
+                    .forEach { add(it.type to it.value) }
             }
             candidates.mapNotNull { (type, value) ->
                 TextNormalizer.match(type, value, text, scope)
@@ -57,6 +62,7 @@ object BlacklistPersonMatcher {
                     }
             }.maxByOrNull { it.confidence }
         }.sortedByDescending { it.confidence }
+    }
 
     /**
      * Resuelve la mejor coincidencia a una persona. Detecta ambigüedad: si el mismo

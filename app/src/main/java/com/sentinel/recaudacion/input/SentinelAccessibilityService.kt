@@ -48,6 +48,7 @@ class SentinelAccessibilityService : AccessibilityService() {
     @Volatile private var lastKey: String? = null
     @Volatile private var lastScreenKey: String? = null
     private var screenJob: Job? = null
+    @Volatile private var screenBurstStart = 0L
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -119,8 +120,22 @@ class SentinelAccessibilityService : AccessibilityService() {
         }
     }
 
+    /**
+     * Programa el escaneo con debounce, pero con un tope. En las listas que no dejan de emitir
+     * eventos (filas que se dibujan, imágenes que cargan) cancelar siempre postergaba el escaneo
+     * para nunca: solo corría al abrir el detalle, donde la pantalla queda quieta.
+     */
     private fun scheduleScreenScan(pkg: String) {
-        screenJob?.cancel()
+        val ahora = System.currentTimeMillis()
+        val pendiente = screenJob
+        if (pendiente != null && pendiente.isActive) {
+            // El tope se cuenta desde el PRIMER aviso del episodio, no desde el último: si se
+            // contara desde el último, cada evento correría el tope y el escaneo no llegaría nunca.
+            if (ahora - screenBurstStart >= MAX_WAIT_MS) return
+            pendiente.cancel()
+        } else {
+            screenBurstStart = ahora
+        }
         screenJob = scope.launch {
             delay(SCREEN_SCAN_DELAY_MS)
             scanScreen(pkg)
@@ -162,6 +177,9 @@ class SentinelAccessibilityService : AccessibilityService() {
         // Los ingresos se descartan antes de evaluar: el destinatario que interesa es el de la salida.
         val vigentes = TransferRowFilter.vigentes(nodes)
         for (n in vigentes) {
+            // Un renglón sin letras (importe, fecha) no puede ser un nombre. Igual sigue en el
+            // respaldo de abajo, donde un CBU suelto sí importa.
+            if (n.none { it.isLetter() }) continue
             val r = BlacklistPersonMatcher.resolve(n, pantallaPersons, TextNormalizer.MatchScope.PANTALLA)
             if (r != null && ScreenScanPolicy.shouldAlert(r.matchType, r.confidence)) return r
         }
@@ -242,7 +260,10 @@ class SentinelAccessibilityService : AccessibilityService() {
     }
 
     companion object {
-        private const val SCREEN_SCAN_DELAY_MS = 1200L
+        private const val SCREEN_SCAN_DELAY_MS = 500L
+
+        /** Tope de espera: pasado esto, el escaneo corre aunque sigan llegando eventos. */
+        private const val MAX_WAIT_MS = 800L
         const val DIAG_FLAG = "a11y_diag"
         const val DIAG_FILE = "a11y_last_screen.txt"
     }
