@@ -1,4 +1,4 @@
-﻿package com.sentinel.recaudacion.detection
+package com.sentinel.recaudacion.detection
 
 import com.sentinel.recaudacion.data.model.RuleType
 import java.security.MessageDigest
@@ -14,6 +14,10 @@ object ScreenScanPolicy {
         "alias", "cbu", "cvu", "destinatario", "destinataria", "transferir", "transferencia",
         "enviar", "envio", "titular", "cuenta", "confirmar", "importe", "monto", "pesos",
         "agenda", "contacto", "destino", "recibir",
+        // Listas y detalles de movimientos: sin esto, una pantalla que solo dice "Movimientos" o
+        // "Recibiste" ni siquiera se escanea.
+        "movimiento", "movimientos", "actividad", "transaccion", "transacciones", "recibiste", "enviaste", "recibido", "enviado",
+        "acreditacion", "debito",
     )
 
     fun shouldScan(packageName: String?, text: String?): Boolean {

@@ -13,14 +13,23 @@ package com.sentinel.recaudacion.detection
 object TransferRowFilter {
 
     /** Vocabulario de ingreso y de egreso: cada billetera lo escribe a su manera. */
-    private val RECIBIDA = Regex("recibida|recibido|recibiste|recibis|te transfirio|ingreso|acreditad|acreditacion|entrante|deposito")
-    private val ENVIADA = Regex("enviada|enviado|enviaste|envias|realizada|transferiste|saliente|debito")
+    private val RECIBIDA = Regex("recibida|recibido|recibiste|recibis|enviaron|te transfirio|ingreso|acreditad|acreditacion|entrante|deposito")
+    private val ENVIADA = Regex("enviada|enviado|enviaste|envias|realizada|transferiste|saliente|debito|retiro|retiros|extraccion")
+
+    /** ARQ marca el sentido al principio del renglón: "De ..." ingresa, "A ..." sale. */
+    private val PREFIJO_INGRESO = Regex("^de ")
+    private val PREFIJO_EGRESO = Regex("^a ")
 
     /** Sirve para reconocer una etiqueta al armar el renglón, venga de ingreso o de egreso. */
-    private val ETIQUETA = Regex(RECIBIDA.pattern + "|" + ENVIADA.pattern)
+    private val ETIQUETA = Regex(RECIBIDA.pattern + "|" + ENVIADA.pattern + "|transferencia|transferencias")
 
-    /** Importe con signo. En el detalle de Ualá va arriba del nombre y a veces partido en dos nodos. */
-    private fun tieneImporteConSigno(texto: String): Boolean = texto.contains('+') && texto.contains('$')
+    /**
+     * Importe con signo de ingreso. Alcanza con "+" seguido de un número o de "$": Brubank escribe
+     * "+20.000,00" sin símbolo de moneda y sin ninguna palabra, así que el signo es lo único que hay.
+     */
+    private val SIGNO_IMPORTE = Regex("\\+\\s*[\\d$]|[\\d$]\\s*\\+")
+
+    private fun tieneImporteConSigno(texto: String): Boolean = SIGNO_IMPORTE.containsMatchIn(texto)
 
     /**
      * ¿El renglón corresponde a un ingreso? [anterior] es el nodo previo, porque algunas billeteras
@@ -29,15 +38,21 @@ object TransferRowFilter {
     fun esEntrante(renglon: String, anterior: String? = null): Boolean {
         val propio = TextNormalizer.normalizeText(renglon)
         if (RECIBIDA.containsMatchIn(propio)) return true
-        // La etiqueta de la propia fila manda sobre los signos de las filas vecinas: si dice
+        // La etiqueta de la propia fila manda sobre los signos y sobre las filas vecinas: si dice
         // "enviada" es una salida, aunque arriba haya un ingreso con "+".
         if (ENVIADA.containsMatchIn(propio)) return false
-        if (tieneImporteConSigno(propio)) return true
+        // El prefijo propio manda sobre el signo de la fila vecina, que en ARQ queda a un nodo.
+        if (PREFIJO_INGRESO.containsMatchIn(propio)) return true
+        if (PREFIJO_EGRESO.containsMatchIn(propio)) return false
         val previo = anterior?.let { TextNormalizer.normalizeText(it) }.orEmpty()
-        if (previo.isEmpty()) return false
-        // El importe con "+" puede venir ARRIBA del nombre, como en el detalle de Ualá.
-        if (tieneImporteConSigno(previo)) return true
-        return previo.startsWith("transferencia recibida") || previo.contains("recibiste")
+        if (previo.isNotEmpty()) {
+            // Hay billeteras que ponen la etiqueta en un nodo y el nombre en el siguiente
+            // (Personal Pay: "Te enviaron dinero" y abajo "De Gustavo"). La etiqueta se hereda.
+            if (RECIBIDA.containsMatchIn(previo)) return true
+            // Y el importe con "+" puede venir arriba del nombre, como en el detalle de Ualá.
+            if (tieneImporteConSigno(previo)) return true
+        }
+        return tieneImporteConSigno(propio)
     }
 
     /** ¿La pantalla es el detalle de un único movimiento recibido? Ualá lo titula con "Recibiste". */

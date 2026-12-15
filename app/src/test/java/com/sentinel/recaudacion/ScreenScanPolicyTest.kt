@@ -28,7 +28,9 @@ class ScreenScanPolicyTest {
 
     @Test
     fun exigeContextoDeTransferencia() {
-        assertFalse(ScreenScanPolicy.shouldScan(mp, "Santiago Gutierrez Ultimos movimientos"))
+        // Una lista de movimientos ya es contexto: el ingreso se marca adentro de cada fila.
+        assertTrue(ScreenScanPolicy.shouldScan(mp, "Santiago Gutierrez Ultimos movimientos"))
+        assertFalse(ScreenScanPolicy.shouldScan(mp, "Santiago Gutierrez saldo disponible"))
         assertTrue(ScreenScanPolicy.shouldScan(mp, "Confirmar transferencia a Myriam Soledad Zapata"))
         assertTrue(ScreenScanPolicy.hasTransferContext("Ingresa CBU o CVU"))
         assertFalse(ScreenScanPolicy.hasTransferContext("saldo disponible"))
