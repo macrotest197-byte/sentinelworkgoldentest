@@ -14,6 +14,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Warning
@@ -109,6 +110,9 @@ fun HomeScreen(
             }
             SectionItem(Icons.Filled.Send, "Telegram", "Destinos y prueba de envío") {
                 onOpen(Routes.TELEGRAM)
+            }
+            SectionItem(Icons.Filled.Refresh, "Actualizar app", "Busca la última versión publicada") {
+                com.sentinel.recaudacion.update.AppUpdater.instalar(context)
             }
             // Pantallas de PRUEBA: solo en el build de pruebas (TEST_TOOLS), no en el corporativo.
             if (com.sentinel.recaudacion.BuildConfig.TEST_TOOLS) {
